@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Station Roster</title>
+<meta name="theme-color" content="#1B2A41" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icon-192.png" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Roster" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1B2A41; --navy-soft:#2C4160; --ink:#1E2430;
+    --amber:#C98A2C; --amber-light:#F3E1C2;
+    --red:#B44B4B; --red-light:#F3DCDC;
+    --sage:#4C7A5C; --sage-light:#DCE9DF;
+    --cream:#F6F5F1; --card:#FFFFFF; --line:#E4E1D8;
+    --muted:#7C7568; --muted2:#A69F91;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--cream); color:var(--ink);
+    font-family:'Inter',sans-serif; -webkit-tap-highlight-color:transparent;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  #app{max-width:480px; margin:0 auto; padding:0 20px 64px; min-height:100vh;}
+  .serif{font-family:'Libre Baskerville',serif;}
+  .eyebrow{font-size:11px; text-transform:uppercase; letter-spacing:.2em; color:var(--amber); text-align:center; margin-top:26px;}
+  .title{font-family:'Libre Baskerville',serif; font-size:27px; font-weight:700; color:var(--navy); text-align:center; margin:4px 0 0;}
+  .subtitle{font-size:13px; color:var(--muted); text-align:center; margin:4px 0 0;}
+  .divider{display:flex; align-items:center; justify-content:center; gap:8px; margin:16px 0;}
+  .divider span{height:1px; width:28px; background:var(--line); display:block;}
+  .divider i{width:5px; height:5px; background:var(--amber); transform:rotate(45deg); display:block;}
+
+  .name-card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 14px; display:flex; align-items:center; gap:8px; margin-top:14px;}
+  .name-card input{border:none; flex:1; font-size:13px; font-family:'Inter',sans-serif; color:var(--ink); background:transparent;}
+  .name-card label{font-size:11px; color:var(--muted); white-space:nowrap;}
+
+  .stat-row{display:flex; gap:10px; margin-top:16px;}
+  .stat{flex:1; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 14px; cursor:pointer;}
+  .stat .lbl{font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted);}
+  .stat .val{font-family:'Libre Baskerville',serif; font-weight:700; font-size:19px; margin-top:4px; color:var(--navy);}
+  .stat.pending .val{color:var(--red);}
+
+  .section-label{margin-top:26px; margin-bottom:10px; font-size:11px; text-transform:uppercase; letter-spacing:.15em; color:var(--muted);}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .station-card{
+    background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px;
+    text-align:left; cursor:pointer; position:relative;
+  }
+  .station-card:active, .stat:active, .emp-row:active, .list-row:active, button:active{transform:scale(.97);}
+  .station-code{
+    display:inline-block; font-size:10px; font-weight:700; letter-spacing:.05em; color:var(--navy);
+    background:var(--amber-light); padding:2px 7px; border-radius:6px; margin-bottom:8px;
+  }
+  .station-name{font-family:'Libre Baskerville',serif; font-weight:700; font-size:15px; color:var(--ink); margin:0;}
+  .station-meta{font-size:12px; color:var(--muted2); margin:6px 0 0;}
+  .pending-dot{position:absolute; top:12px; right:12px; background:var(--red); color:#fff; font-size:10.5px; font-weight:700; border-radius:20px; padding:1px 7px;}
+
+  .back-row{display:flex; align-items:center; gap:12px; padding:26px 0 6px; position:sticky; top:0; background:var(--cream); z-index:5;}
+  .back-btn{width:36px; height:36px; border-radius:50%; background:var(--card); border:1px solid var(--line); color:var(--navy); display:flex; align-items:center; justify-content:center; font-size:17px; cursor:pointer; flex-shrink:0;}
+  .back-title{flex:1; min-width:0;}
+  .back-title h2{font-family:'Libre Baskerville',serif; font-size:19px; font-weight:700; color:var(--navy); margin:0;}
+  .back-title p{font-size:12px; color:var(--muted); margin:2px 0 0;}
+
+  .add-row{display:flex; gap:8px; margin-top:14px; margin-bottom:6px;}
+  .add-row input{flex:1; border:1px solid var(--line); border-radius:12px; padding:10px 12px; font-size:14px; font-family:'Inter',sans-serif; color:var(--ink); background:#fff;}
+  .add-row input:focus, textarea:focus, select:focus{outline:2px solid var(--amber); outline-offset:1px;}
+  .icon-btn{background:var(--navy); color:#fff; border:none; border-radius:12px; padding:0 16px; font-weight:700; cursor:pointer; font-size:14px;}
+
+  .emp-row{display:flex; align-items:center; gap:12px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin-bottom:8px; cursor:pointer;}
+  .emp-avatar{width:38px; height:38px; border-radius:50%; background:var(--sage-light); color:var(--sage); display:flex; align-items:center; justify-content:center; font-family:'Libre Baskerville',serif; font-weight:700; flex-shrink:0;}
+  .emp-name{font-weight:600; margin:0; font-size:14.5px;}
+  .emp-meta{font-size:12px; color:var(--muted2); margin:2px 0 0; display:flex; gap:8px; flex-wrap:wrap;}
+  .badge{font-size:10.5px; font-weight:700; padding:1px 7px; border-radius:20px;}
+  .badge.warn{background:var(--red-light); color:var(--red);}
+  .badge.leave{background:var(--amber-light); color:var(--amber);}
+  .chev{color:#C7C0B4; font-size:17px; margin-left:auto;}
+  .del-x{background:none; border:none; color:#C7C0B4; font-size:15px; cursor:pointer; padding:6px;}
+
+  .tab-row{display:flex; gap:6px; overflow-x:auto; padding-bottom:2px; margin-top:14px; margin-bottom:14px;}
+  .tab-btn{white-space:nowrap; border:1px solid var(--line); background:var(--card); color:var(--muted); font-size:13px; font-weight:600; padding:8px 14px; border-radius:20px; cursor:pointer; font-family:'Inter',sans-serif;}
+  .tab-btn.active{background:var(--navy); color:#fff; border-color:var(--navy);}
+
+  .form-card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px; margin-bottom:14px;}
+  .form-row{display:flex; gap:8px; margin-bottom:8px;}
+  input[type=date], textarea, select{border:1px solid var(--line); border-radius:12px; padding:9px 12px; font-size:14px; font-family:'Inter',sans-serif; color:var(--ink); width:100%; background:#fff;}
+  textarea{resize:vertical; min-height:44px; font-family:'Inter',sans-serif;}
+  .type-row{display:flex; gap:6px; margin-bottom:8px;}
+  .type-row button{flex:1; padding:8px 4px; font-size:12.5px; border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:10px; cursor:pointer; font-weight:600; font-family:'Inter',sans-serif;}
+  .type-row button.active{background:var(--amber); color:#fff; border-color:var(--amber);}
+  .add-btn{width:100%; background:var(--navy); color:#fff; font-weight:700; border:none; border-radius:12px; padding:11px; font-size:14px; cursor:pointer; font-family:'Inter',sans-serif;}
+
+  .tab-stats{display:flex; gap:10px; margin-bottom:14px;}
+
+  .empty-msg{text-align:center; font-size:13.5px; color:var(--muted2); font-style:italic; font-family:'Libre Baskerville',serif; padding:28px 0;}
+  .list-row{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin-bottom:8px;}
+  .list-row .top{display:flex; align-items:center; gap:8px;}
+  .list-row .date{font-weight:700; font-size:13.5px;}
+  .list-row .note{font-size:13px; color:var(--muted); margin:4px 0 0; line-height:1.4;}
+  .list-row .bottom{display:flex; align-items:center; gap:8px; margin-top:8px;}
+  .verify-btn{font-size:11.5px; font-weight:700; padding:4px 10px; border-radius:20px; border:1px solid var(--line); background:#fff; color:var(--muted); cursor:pointer; font-family:'Inter',sans-serif;}
+  .verify-btn.on{background:var(--sage-light); color:var(--sage); border-color:var(--sage-light);}
+  .by-tag{font-size:11px; color:var(--muted2);}
+
+  .setup-box{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; margin-top:40px; line-height:1.6; font-size:14px;}
+  .setup-box h3{font-family:'Libre Baskerville',serif; color:var(--navy); margin-top:0;}
+  .setup-box code{background:var(--cream); padding:1px 6px; border-radius:6px; font-size:13px;}
+  .footer-note{text-align:center; font-size:12px; color:#C7C0B4; font-style:italic; font-family:'Libre Baskerville',serif; margin-top:34px;}
+</style>
+</head>
+<body>
+<div id="app"><p style="text-align:center;padding-top:60px;color:#7C7568;font-family:'Libre Baskerville',serif">Opening the register…</p></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+/* ---------------- constants ---------------- */
+const STATIONS = [
+  { code:"MUL", name:"Multan" },
+  { code:"OKA", name:"Oka" },
+  { code:"BWP", name:"Bahawalpur" },
+  { code:"BWN", name:"Bahawalnagar" },
+  { code:"DNS", name:"DNS" },
+  { code:"RYK", name:"RYK" },
+  { code:"MSI", name:"Mailsi" },
+];
+const RECORD_TYPES = [
+  { key:"leave", label:"Leaves", color:"amber" },
+  { key:"warning", label:"Warnings", color:"red" },
+  { key:"mistake", label:"Mistakes", color:"navy-soft" },
+  { key:"conduct", label:"Good Conduct", color:"sage" },
+];
+const LEAVE_TYPES = ["Casual","Sick","Unpaid","Other"];
+
+/* ---------------- state ---------------- */
+let employees = [];
+let records = [];
+let ready = { employees:false, records:false };
+let view = { screen:"home" };
+let myName = localStorage.getItem("roster-my-name") || "";
+
+const esc = (s) => (s||"").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const todayStr = () => new Date().toISOString().slice(0,10);
+function fmtDate(d){
+  if(!d) return "";
+  const dt = new Date(d+"T00:00:00");
+  if(isNaN(dt)) return d;
+  return dt.toLocaleDateString("en-PK",{day:"numeric",month:"short",year:"numeric"});
+}
+function monthKeyOf(d){ const dt = new Date(d+"T00:00:00"); return dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0"); }
+function initials(name){ return (name||"?").trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase(); }
+
+/* ---------------- firebase ---------------- */
+let db = null;
+let firebaseReady = false;
+try{
+  if(typeof firebaseConfig !== "undefined" && firebaseConfig.apiKey && !firebaseConfig.apiKey.includes("PASTE")){
+    firebase.initializeApp(firebaseConfig);
+    db = firebase.firestore();
+    firebaseReady = true;
+    db.collection("employees").onSnapshot(snap=>{
+      employees = snap.docs.map(d=>({id:d.id, ...d.data()}));
+      ready.employees = true;
+      render();
+    }, err=>{ console.error(err); showConnError(err); });
+    db.collection("records").onSnapshot(snap=>{
+      records = snap.docs.map(d=>({id:d.id, ...d.data()}));
+      ready.records = true;
+      render();
+    }, err=>{ console.error(err); showConnError(err); });
+  }
+}catch(e){ console.error(e); }
+
+function showConnError(err){
+  document.getElementById("app").innerHTML = `
+    <div class="setup-box">
+      <h3>Couldn't connect</h3>
+      <p>${esc(err.message || String(err))}</p>
+      <p>Double check your Firestore database is created and its rules allow read/write, then reload.</p>
+    </div>`;
+}
+
+/* ---------------- data helpers ---------------- */
+function empRecords(employeeId){ return records.filter(r=>r.employeeId===employeeId); }
+function empCountBy(station){ return employees.filter(e=>e.station===station).length; }
+function pendingCountBy(station){ return records.filter(r=>!r.verified && (!station || r.station===station)).length; }
+function warningsThisMonth(){
+  const mk = monthKeyOf(todayStr());
+  return records.filter(r=>r.type==="warning" && r.date && monthKeyOf(r.date)===mk).length;
+}
+
+/* ---------------- mutations ---------------- */
+function addEmployee(station, name){
+  if(!name.trim() || !db) return;
+  db.collection("employees").add({ name:name.trim(), station, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+}
+function deleteEmployee(id){
+  if(!db) return;
+  if(!confirm("Remove this employee and all their records?")) return;
+  db.collection("employees").doc(id).delete();
+  empRecords(id).forEach(r=> db.collection("records").doc(r.id).delete());
+}
+function addRecord(employeeId, employeeName, station, type, payload){
+  if(!db) return;
+  db.collection("records").add(Object.assign({
+    employeeId, employeeName, station, type,
+    verified:false,
+    enteredBy: myName || "",
+    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+  }, payload));
+}
+function toggleVerify(id, current){
+  if(!db) return;
+  db.collection("records").doc(id).update({ verified: !current });
+}
+function deleteRecord(id){
+  if(!db) return;
+  db.collection("records").doc(id).delete();
+}
+function setMyName(v){
+  myName = v; localStorage.setItem("roster-my-name", v);
+}
+
+/* ---------------- render ---------------- */
+function render(){
+  const app = document.getElementById("app");
+  if(!firebaseReady){
+    app.innerHTML = renderSetup();
+    attachSetupHandlers();
+    return;
+  }
+  if(!ready.employees || !ready.records){
+    app.innerHTML = `<p style="text-align:center;padding-top:60px;color:#7C7568;font-family:'Libre Baskerville',serif">Connecting to the register…</p>`;
+    return;
+  }
+  if(view.screen==="home") app.innerHTML = renderHome();
+  else if(view.screen==="station") app.innerHTML = renderStation(view.station);
+  else if(view.screen==="employee") app.innerHTML = renderEmployee(view.employeeId, view.tab||"leave");
+  else if(view.screen==="pending") app.innerHTML = renderPending();
+  attachHandlers();
+}
+
+function renderSetup(){
+  return `
+    <div class="eyebrow">Setup needed</div>
+    <h1 class="title">Station Roster</h1>
+    <div class="setup-box">
+      <h3>One-time setup</h3>
+      <p>This app stores everyone's data in a free Firebase project so all stations sync live. Before it can run:</p>
+      <p>1. Create a free project at <b>console.firebase.google.com</b><br/>
+      2. Add a Web App, copy the config it gives you<br/>
+      3. Turn on <b>Firestore Database</b> (test mode)<br/>
+      4. Paste the config into <code>firebase-config.js</code> and re-upload it</p>
+      <p>Ask Claude to walk you through each step if needed.</p>
+    </div>`;
+}
+function attachSetupHandlers(){}
+
+function renderHome(){
+  const today = new Date().toLocaleDateString("en-PK",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  const totalEmployees = employees.length;
+  const totalPending = pendingCountBy(null);
+  const warnMonth = warningsThisMonth();
+
+  let html = `
+    <div class="eyebrow">Staff Register</div>
+    <h1 class="title">Station Roster</h1>
+    <p class="subtitle">${today}</p>
+
+    <div class="name-card">
+      <label for="my-name">Your name</label>
+      <input id="my-name" type="text" placeholder="e.g. Admin — Multan" value="${esc(myName)}" />
+    </div>
+
+    <div class="divider"><span></span><i></i><span></span></div>
+
+    <div class="stat-row">
+      <div class="stat"><div class="lbl">Employees</div><div class="val">${totalEmployees}</div></div>
+      <div class="stat pending" data-open-pending="1"><div class="lbl">Pending review</div><div class="val">${totalPending}</div></div>
+      <div class="stat"><div class="lbl">Warnings this month</div><div class="val">${warnMonth}</div></div>
+    </div>
+
+    <div class="section-label">Stations</div>
+    <div class="grid2">
+  `;
+  STATIONS.forEach(st=>{
+    const count = empCountBy(st.name);
+    const pending = pendingCountBy(st.name);
+    html += `
+      <div class="station-card" data-open-station="${esc(st.name)}">
+        ${pending>0 ? `<div class="pending-dot">${pending}</div>` : ``}
+        <div class="station-code">${st.code}</div>
+        <p class="station-name">${st.name}</p>
+        <p class="station-meta">${count} ${count===1?'employee':'employees'}</p>
+      </div>
+    `;
+  });
+  html += `</div>
+    <p class="footer-note">✦ every station, one register</p>
+  `;
+  return html;
+}
+
+function renderStation(station){
+  const list = employees.filter(e=>e.station===station).sort((a,b)=> (a.name||"").localeCompare(b.name||""));
+  let html = `
+    <div class="back-row">
+      <div class="back-btn" data-back-home="1">←</div>
+      <div class="back-title"><h2>${esc(station)}</h2><p>${list.length} ${list.length===1?'employee':'employees'}</p></div>
+    </div>
+
+    <div class="add-row">
+      <input type="text" id="new-emp-name" placeholder="Add operator name" />
+      <button class="icon-btn" data-add-emp="${esc(station)}">Add</button>
+    </div>
+  `;
+  if(list.length===0){
+    html += `<p class="empty-msg">No operators added yet — add the first one above.</p>`;
+  } else {
+    list.forEach(e=>{
+      const rs = empRecords(e.id);
+      const warnCount = rs.filter(r=>r.type==="warning").length;
+      const mk = monthKeyOf(todayStr());
+      const leaveThisMonth = rs.filter(r=>r.type==="leave" && r.date && monthKeyOf(r.date)===mk).length;
+      html += `
+        <div class="emp-row" data-open-emp="${e.id}">
+          <div class="emp-avatar">${initials(e.name)}</div>
+          <div>
+            <p class="emp-name">${esc(e.name)}</p>
+            <p class="emp-meta">
+              ${warnCount>0 ? `<span class="badge warn">${warnCount} warning${warnCount>1?'s':''}</span>` : ``}
+              ${leaveThisMonth>0 ? `<span class="badge leave">${leaveThisMonth} leave${leaveThisMonth>1?'s':''} this mo.</span>` : ``}
+              ${warnCount===0 && leaveThisMonth===0 ? `<span style="color:#A69F91">no records yet</span>` : ``}
+            </p>
+          </div>
+          <div class="chev">›</div>
+        </div>
+      `;
+    });
+  }
+  return html;
+}
+
+function renderEmployee(employeeId, tab){
+  const emp = employees.find(e=>e.id===employeeId);
+  if(!emp) return `<div class="back-row"><div class="back-btn" data-back-home="1">←</div><div class="back-title"><h2>Not found</h2></div></div>`;
+  const rs = empRecords(employeeId).filter(r=>r.type===tab).sort((a,b)=> (a.date<b.date?1:-1));
+  const allRs = empRecords(employeeId);
+  const warnCount = allRs.filter(r=>r.type==="warning").length;
+  const mk = monthKeyOf(todayStr());
+  const leaveThisMonth = allRs.filter(r=>r.type==="leave" && r.date && monthKeyOf(r.date)===mk).length;
+  const leaveTotal = allRs.filter(r=>r.type==="leave").length;
+
+  let html = `
+    <div class="back-row">
+      <div class="back-btn" data-back-station="${esc(emp.station)}">←</div>
+      <div class="back-title"><h2>${esc(emp.name)}</h2><p>${esc(emp.station)}</p></div>
+      <button class="del-x" data-del-emp="${emp.id}">🗑</button>
+    </div>
+
+    <div class="tab-row">
+  `;
+  RECORD_TYPES.forEach(rt=>{
+    html += `<button class="tab-btn ${tab===rt.key?'active':''}" data-tab="${rt.key}" data-emp="${employeeId}">${rt.label}</button>`;
+  });
+  html += `</div>`;
+
+  if(tab==="leave"){
+    html += `
+      <div class="tab-stats">
+        <div class="stat"><div class="lbl">This month</div><div class="val">${leaveThisMonth}</div></div>
+        <div class="stat"><div class="lbl">All time</div><div class="val">${leaveTotal}</div></div>
+      </div>
+    `;
+  } else if(tab==="warning"){
+    html += `
+      <div class="tab-stats">
+        <div class="stat"><div class="lbl">Total warnings</div><div class="val">${warnCount}</div></div>
+      </div>
+    `;
+  }
+
+  html += `<div class="form-card">`;
+  if(tab==="leave"){
+    html += `
+      <div class="type-row" id="leave-type-row">
+        ${LEAVE_TYPES.map((t,i)=>`<button data-leave-type="${t}" class="${i===0?'active':''}">${t}</button>`).join("")}
+      </div>
+    `;
+  }
+  html += `
+    <div class="form-row">
+      <input type="date" id="rec-date" value="${todayStr()}" />
+    </div>
+    <textarea id="rec-note" placeholder="${tab==='leave' ? 'Note (optional)' : 'Details'}"></textarea>
+    <div style="height:8px"></div>
+    <button class="add-btn" id="rec-add" data-emp="${employeeId}" data-station="${esc(emp.station)}" data-name="${esc(emp.name)}" data-type="${tab}">+ Add entry</button>
+  </div>`;
+
+  if(rs.length===0){
+    html += `<p class="empty-msg">Nothing recorded here yet.</p>`;
+  } else {
+    rs.forEach(r=>{
+      html += `
+        <div class="list-row">
+          <div class="top">
+            <span class="date">${fmtDate(r.date)}</span>
+            ${r.leaveType ? `<span class="badge leave">${esc(r.leaveType)}</span>` : ``}
+          </div>
+          ${r.note ? `<p class="note">${esc(r.note)}</p>` : ``}
+          <div class="bottom">
+            <button class="verify-btn ${r.verified?'on':''}" data-toggle-verify="${r.id}" data-current="${r.verified?1:0}">${r.verified? '✓ Verified' : 'Mark verified'}</button>
+            ${r.enteredBy ? `<span class="by-tag">by ${esc(r.enteredBy)}</span>` : ``}
+            <button class="del-x" style="margin-left:auto" data-del-rec="${r.id}">🗑</button>
+          </div>
+        </div>
+      `;
+    });
+  }
+  return html;
+}
+
+function renderPending(){
+  const list = records.filter(r=>!r.verified).sort((a,b)=> (a.date<b.date?1:-1));
+  let html = `
+    <div class="back-row">
+      <div class="back-btn" data-back-home="1">←</div>
+      <div class="back-title"><h2>Pending review</h2><p>${list.length} ${list.length===1?'entry':'entries'} awaiting verification</p></div>
+    </div>
+  `;
+  if(list.length===0){
+    html += `<p class="empty-msg">All caught up — nothing waiting on review.</p>`;
+  } else {
+    const typeLabel = k => (RECORD_TYPES.find(t=>t.key===k)||{}).label || k;
+    list.forEach(r=>{
+      html += `
+        <div class="list-row">
+          <div class="top">
+            <span class="date">${fmtDate(r.date)}</span>
+            <span class="badge ${r.type==='warning'?'warn':'leave'}">${typeLabel(r.type)}</span>
+          </div>
+          <p class="note"><b>${esc(r.employeeName)}</b> · ${esc(r.station)}${r.note ? ' — '+esc(r.note) : ''}</p>
+          <div class="bottom">
+            <button class="verify-btn" data-toggle-verify="${r.id}" data-current="0">Mark verified</button>
+            ${r.enteredBy ? `<span class="by-tag">by ${esc(r.enteredBy)}</span>` : ``}
+          </div>
+        </div>
+      `;
+    });
+  }
+  return html;
+}
+
+/* ---------------- events ---------------- */
+function attachHandlers(){
+  const nameInput = document.getElementById("my-name");
+  if(nameInput) nameInput.addEventListener("change", e=> setMyName(e.target.value));
+
+  document.querySelectorAll("[data-open-station]").forEach(el=>{
+    el.addEventListener("click", ()=>{ view = {screen:"station", station: el.getAttribute("data-open-station")}; render(); window.scrollTo(0,0); });
+  });
+  document.querySelectorAll("[data-open-pending]").forEach(el=>{
+    el.addEventListener("click", ()=>{ view = {screen:"pending"}; render(); window.scrollTo(0,0); });
+  });
+  document.querySelectorAll("[data-open-emp]").forEach(el=>{
+    el.addEventListener("click", ()=>{ view = {screen:"employee", employeeId: el.getAttribute("data-open-emp"), tab:"leave"}; render(); window.scrollTo(0,0); });
+  });
+  document.querySelectorAll("[data-back-home]").forEach(el=>{
+    el.addEventListener("click", ()=>{ view = {screen:"home"}; render(); window.scrollTo(0,0); });
+  });
+  document.querySelectorAll("[data-back-station]").forEach(el=>{
+    el.addEventListener("click", ()=>{ view = {screen:"station", station: el.getAttribute("data-back-station")}; render(); window.scrollTo(0,0); });
+  });
+  document.querySelectorAll("[data-tab]").forEach(el=>{
+    el.addEventListener("click", ()=>{ view = {screen:"employee", employeeId: el.getAttribute("data-emp"), tab: el.getAttribute("data-tab")}; render(); });
+  });
+
+  const addEmpBtn = document.querySelector("[data-add-emp]");
+  if(addEmpBtn){
+    addEmpBtn.addEventListener("click", ()=>{
+      const input = document.getElementById("new-emp-name");
+      addEmployee(addEmpBtn.getAttribute("data-add-emp"), input.value);
+      input.value = "";
+    });
+  }
+  document.querySelectorAll("[data-del-emp]").forEach(el=>{
+    el.addEventListener("click", ()=> deleteEmployee(el.getAttribute("data-del-emp")));
+  });
+  document.querySelectorAll("[data-del-rec]").forEach(el=>{
+    el.addEventListener("click", ()=> deleteRecord(el.getAttribute("data-del-rec")));
+  });
+  document.querySelectorAll("[data-toggle-verify]").forEach(el=>{
+    el.addEventListener("click", ()=> toggleVerify(el.getAttribute("data-toggle-verify"), el.getAttribute("data-current")==="1"));
+  });
+
+  let selectedLeaveType = "Casual";
+  const leaveRow = document.getElementById("leave-type-row");
+  if(leaveRow){
+    leaveRow.querySelectorAll("button").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        selectedLeaveType = btn.getAttribute("data-leave-type");
+        leaveRow.querySelectorAll("button").forEach(b=>b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+  }
+  const recAdd = document.getElementById("rec-add");
+  if(recAdd){
+    recAdd.addEventListener("click", ()=>{
+      const dateEl = document.getElementById("rec-date");
+      const noteEl = document.getElementById("rec-note");
+      const type = recAdd.getAttribute("data-type");
+      if(!dateEl.value) return;
+      if(type!=="leave" && !noteEl.value.trim()) return;
+      const payload = { date: dateEl.value, note: noteEl.value.trim() };
+      if(type==="leave") payload.leaveType = selectedLeaveType;
+      addRecord(recAdd.getAttribute("data-emp"), recAdd.getAttribute("data-name"), recAdd.getAttribute("data-station"), type, payload);
+      noteEl.value = "";
+    });
+  }
+}
+
+render();
+
+if("serviceWorker" in navigator){
+  window.addEventListener("load", ()=>{
+    navigator.serviceWorker.register("sw.js").catch(()=>{});
+  });
+}
+</script>
+</body>
+</html>
