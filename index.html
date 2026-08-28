@@ -47,6 +47,29 @@
   .stat .val{font-family:'Libre Baskerville',serif; font-weight:700; font-size:19px; margin-top:4px; color:var(--navy);}
   .stat.pending .val{color:var(--red);}
 
+  .rank-row{
+    width:100%; display:flex; align-items:center; gap:12px; background:var(--card);
+    border:1px solid var(--line); border-radius:16px; padding:14px 16px; cursor:pointer; margin-top:10px;
+  }
+  .rank-row .icon-badge{width:40px; height:40px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0;}
+  .rank-row .name{font-family:'Libre Baskerville',serif; font-weight:700; color:var(--ink); margin:0; font-size:14.5px;}
+  .rank-row .desc{font-size:11.5px; color:var(--muted2); margin:2px 0 0;}
+  .rank-row .chev{color:#C7C0B4; font-size:17px; margin-left:auto;}
+
+  .search-bar{display:flex; align-items:center; gap:8px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 14px; margin:14px 0;}
+  .search-bar input{flex:1; border:none; background:transparent; font-size:14px; font-family:'Inter',sans-serif; color:var(--ink);}
+
+  .year-nav{display:flex; align-items:center; justify-content:center; gap:14px; margin:4px 0 14px;}
+  .year-arrow{width:32px; height:32px; border-radius:50%; border:1px solid var(--line); background:var(--card); color:var(--navy); font-size:16px; cursor:pointer; display:flex; align-items:center; justify-content:center;}
+  .year-label{font-family:'Libre Baskerville',serif; font-weight:700; font-size:15px; color:var(--navy); min-width:60px; text-align:center;}
+
+  .rank-item{display:flex; align-items:center; gap:12px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:11px 14px; margin-bottom:8px;}
+  .rank-item .place{font-family:'Libre Baskerville',serif; font-weight:700; color:var(--muted2); width:22px; font-size:13px;}
+  .rank-item .name{font-weight:600; font-size:14px; margin:0;}
+  .rank-item .station{font-size:11.5px; color:var(--muted2); margin:2px 0 0;}
+  .rank-item .count{margin-left:auto; font-family:'Libre Baskerville',serif; font-weight:700; font-size:16px; color:var(--navy);}
+  .rank-item .count.zero{color:#C7C0B4;}
+
   .section-label{margin-top:26px; margin-bottom:10px; font-size:11px; text-transform:uppercase; letter-spacing:.15em; color:var(--muted);}
   .grid2{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
   .station-card{
@@ -195,6 +218,42 @@ function warningsThisMonth(){
   const mk = monthKeyOf(todayStr());
   return records.filter(r=>r.type==="warning" && r.date && monthKeyOf(r.date)===mk).length;
 }
+function yearOf(dateStr){ return dateStr ? dateStr.slice(0,4) : ""; }
+
+/* ---------------- owner approval gate ---------------- */
+let ownerUnlocked = false;
+async function getOwnerPin(){
+  try{
+    const doc = await db.collection("meta").doc("ownerPin").get();
+    if(doc.exists) return doc.data().pin;
+    await db.collection("meta").doc("ownerPin").set({ pin: "1234" });
+    return "1234";
+  }catch(e){ return "1234"; }
+}
+async function setOwnerPinValue(val){
+  try{ await db.collection("meta").doc("ownerPin").set({ pin: val }); }catch(e){}
+}
+async function requestOwnerUnlock(){
+  if(ownerUnlocked) return true;
+  const entered = prompt("Enter Owner PIN to approve this entry");
+  if(entered===null) return false;
+  const correct = await getOwnerPin();
+  if(entered.trim()===correct){ ownerUnlocked = true; return true; }
+  alert("Incorrect PIN — only the Owner can approve entries.");
+  return false;
+}
+function ownerChangePin(){
+  (async ()=>{
+    const current = prompt("Enter the current Owner PIN");
+    if(current===null) return;
+    const correct = await getOwnerPin();
+    if(current.trim()!==correct){ alert("Incorrect current PIN."); return; }
+    const next = prompt("Enter the new Owner PIN (at least 4 digits)");
+    if(next===null || next.trim().length<4){ if(next!==null) alert("PIN must be at least 4 digits."); return; }
+    await setOwnerPinValue(next.trim());
+    alert("Owner PIN updated.");
+  })();
+}
 
 /* ---------------- mutations ---------------- */
 function addEmployee(station, name){
@@ -216,8 +275,10 @@ function addRecord(employeeId, employeeName, station, type, payload){
     createdAt: firebase.firestore.FieldValue.serverTimestamp()
   }, payload));
 }
-function toggleVerify(id, current){
+async function toggleVerify(id, current){
   if(!db) return;
+  const ok = await requestOwnerUnlock();
+  if(!ok) return;
   db.collection("records").doc(id).update({ verified: !current });
 }
 function deleteRecord(id){
@@ -244,6 +305,8 @@ function render(){
   else if(view.screen==="station") app.innerHTML = renderStation(view.station);
   else if(view.screen==="employee") app.innerHTML = renderEmployee(view.employeeId, view.tab||"leave");
   else if(view.screen==="pending") app.innerHTML = renderPending();
+  else if(view.screen==="leaves-rank") app.innerHTML = renderLeavesRank();
+  else if(view.screen==="warnings-rank") app.innerHTML = renderWarningsRank();
   attachHandlers();
 }
 
@@ -287,6 +350,17 @@ function renderHome(){
       <div class="stat"><div class="lbl">Warnings this month</div><div class="val">${warnMonth}</div></div>
     </div>
 
+    <div class="rank-row" data-open-leaves-rank="1">
+      <div class="icon-badge" style="background:var(--amber-light); color:var(--amber)">📅</div>
+      <div><p class="name">Leaves — Ranked</p><p class="desc">All employees, highest first, by year</p></div>
+      <div class="chev">›</div>
+    </div>
+    <div class="rank-row" data-open-warnings-rank="1">
+      <div class="icon-badge" style="background:var(--red-light); color:var(--red)">⚠️</div>
+      <div><p class="name">Warnings — Ranked</p><p class="desc">All employees, highest first, all-time</p></div>
+      <div class="chev">›</div>
+    </div>
+
     <div class="section-label">Stations</div>
     <div class="grid2">
   `;
@@ -304,6 +378,7 @@ function renderHome(){
   });
   html += `</div>
     <p class="footer-note">✦ every station, one register</p>
+    <p style="text-align:center; margin-top:10px;"><a href="#" id="owner-pin-link" style="font-size:11px; color:#A69F91; text-decoration:underline;">Owner PIN settings</a></p>
   `;
   return html;
 }
@@ -416,7 +491,7 @@ function renderEmployee(employeeId, tab){
           </div>
           ${r.note ? `<p class="note">${esc(r.note)}</p>` : ``}
           <div class="bottom">
-            <button class="verify-btn ${r.verified?'on':''}" data-toggle-verify="${r.id}" data-current="${r.verified?1:0}">${r.verified? '✓ Verified' : 'Mark verified'}</button>
+            <button class="verify-btn ${r.verified?'on':''}" data-toggle-verify="${r.id}" data-current="${r.verified?1:0}">${r.verified? '✓ Approved' : 'Mark approved'}</button>
             ${r.enteredBy ? `<span class="by-tag">by ${esc(r.enteredBy)}</span>` : ``}
             <button class="del-x" style="margin-left:auto" data-del-rec="${r.id}">🗑</button>
           </div>
@@ -432,11 +507,11 @@ function renderPending(){
   let html = `
     <div class="back-row">
       <div class="back-btn" data-back-home="1">←</div>
-      <div class="back-title"><h2>Pending review</h2><p>${list.length} ${list.length===1?'entry':'entries'} awaiting verification</p></div>
+      <div class="back-title"><h2>Pending review</h2><p>${list.length} ${list.length===1?'entry':'entries'} awaiting owner approval</p></div>
     </div>
   `;
   if(list.length===0){
-    html += `<p class="empty-msg">All caught up — nothing waiting on review.</p>`;
+    html += `<p class="empty-msg">All caught up — nothing waiting on approval.</p>`;
   } else {
     const typeLabel = k => (RECORD_TYPES.find(t=>t.key===k)||{}).label || k;
     list.forEach(r=>{
@@ -448,7 +523,7 @@ function renderPending(){
           </div>
           <p class="note"><b>${esc(r.employeeName)}</b> · ${esc(r.station)}${r.note ? ' — '+esc(r.note) : ''}</p>
           <div class="bottom">
-            <button class="verify-btn" data-toggle-verify="${r.id}" data-current="0">Mark verified</button>
+            <button class="verify-btn" data-toggle-verify="${r.id}" data-current="0">Mark approved</button>
             ${r.enteredBy ? `<span class="by-tag">by ${esc(r.enteredBy)}</span>` : ``}
           </div>
         </div>
@@ -456,6 +531,82 @@ function renderPending(){
     });
   }
   return html;
+}
+
+function leavesRankItems(year, q){
+  const counts = {};
+  employees.forEach(e=>{ counts[e.id] = { name:e.name, station:e.station, count:0 }; });
+  records.filter(r=>r.type==="leave" && yearOf(r.date)===year).forEach(r=>{
+    if(!counts[r.employeeId]) counts[r.employeeId] = { name:r.employeeName, station:r.station, count:0 };
+    counts[r.employeeId].count++;
+  });
+  let list = Object.values(counts);
+  const ql = (q||"").trim().toLowerCase();
+  if(ql) list = list.filter(x => x.station.toLowerCase().includes(ql) || x.name.toLowerCase().includes(ql));
+  list.sort((a,b)=> b.count-a.count || a.name.localeCompare(b.name));
+  if(list.length===0) return `<p class="empty-msg">No matches.</p>`;
+  return list.map((x,i)=>`
+    <div class="rank-item">
+      <div class="place">${i+1}</div>
+      <div><p class="name">${esc(x.name)}</p><p class="station">${esc(x.station)}</p></div>
+      <div class="count ${x.count===0?'zero':''}">${x.count}</div>
+    </div>
+  `).join("");
+}
+
+function renderLeavesRank(){
+  const year = view.year || String(new Date().getFullYear());
+  const q = view.q || "";
+  return `
+    <div class="back-row">
+      <div class="back-btn" data-back-home="1">←</div>
+      <div class="back-title"><h2>Leaves — Ranked</h2><p>Highest leave count first</p></div>
+    </div>
+    <div class="year-nav">
+      <button class="year-arrow" data-year-shift="-1">‹</button>
+      <div class="year-label">${esc(year)}</div>
+      <button class="year-arrow" data-year-shift="1">›</button>
+    </div>
+    <div class="search-bar">
+      🔎 <input type="text" id="rank-search" placeholder="Search by station or name…" value="${esc(q)}" />
+    </div>
+    <div id="rank-list">${leavesRankItems(year, q)}</div>
+  `;
+}
+
+function warningsRankItems(q){
+  const counts = {};
+  employees.forEach(e=>{ counts[e.id] = { name:e.name, station:e.station, count:0 }; });
+  records.filter(r=>r.type==="warning").forEach(r=>{
+    if(!counts[r.employeeId]) counts[r.employeeId] = { name:r.employeeName, station:r.station, count:0 };
+    counts[r.employeeId].count++;
+  });
+  let list = Object.values(counts);
+  const ql = (q||"").trim().toLowerCase();
+  if(ql) list = list.filter(x => x.station.toLowerCase().includes(ql) || x.name.toLowerCase().includes(ql));
+  list.sort((a,b)=> b.count-a.count || a.name.localeCompare(b.name));
+  if(list.length===0) return `<p class="empty-msg">No matches.</p>`;
+  return list.map((x,i)=>`
+    <div class="rank-item">
+      <div class="place">${i+1}</div>
+      <div><p class="name">${esc(x.name)}</p><p class="station">${esc(x.station)}</p></div>
+      <div class="count ${x.count===0?'zero':''}">${x.count}</div>
+    </div>
+  `).join("");
+}
+
+function renderWarningsRank(){
+  const q = view.q || "";
+  return `
+    <div class="back-row">
+      <div class="back-btn" data-back-home="1">←</div>
+      <div class="back-title"><h2>Warnings — Ranked</h2><p>All-time, highest count first</p></div>
+    </div>
+    <div class="search-bar">
+      🔎 <input type="text" id="rank-search" placeholder="Search by station or name…" value="${esc(q)}" />
+    </div>
+    <div id="rank-list">${warningsRankItems(q)}</div>
+  `;
 }
 
 /* ---------------- events ---------------- */
@@ -469,6 +620,14 @@ function attachHandlers(){
   document.querySelectorAll("[data-open-pending]").forEach(el=>{
     el.addEventListener("click", ()=>{ view = {screen:"pending"}; render(); window.scrollTo(0,0); });
   });
+  document.querySelectorAll("[data-open-leaves-rank]").forEach(el=>{
+    el.addEventListener("click", ()=>{ view = {screen:"leaves-rank", year:String(new Date().getFullYear()), q:""}; render(); window.scrollTo(0,0); });
+  });
+  document.querySelectorAll("[data-open-warnings-rank]").forEach(el=>{
+    el.addEventListener("click", ()=>{ view = {screen:"warnings-rank", q:""}; render(); window.scrollTo(0,0); });
+  });
+  const ownerPinLink = document.getElementById("owner-pin-link");
+  if(ownerPinLink) ownerPinLink.addEventListener("click", (e)=>{ e.preventDefault(); ownerChangePin(); });
   document.querySelectorAll("[data-open-emp]").forEach(el=>{
     el.addEventListener("click", ()=>{ view = {screen:"employee", employeeId: el.getAttribute("data-open-emp"), tab:"leave"}; render(); window.scrollTo(0,0); });
   });
@@ -499,6 +658,23 @@ function attachHandlers(){
   document.querySelectorAll("[data-toggle-verify]").forEach(el=>{
     el.addEventListener("click", ()=> toggleVerify(el.getAttribute("data-toggle-verify"), el.getAttribute("data-current")==="1"));
   });
+
+  document.querySelectorAll("[data-year-shift]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      view.year = String(parseInt(view.year,10) + parseInt(el.getAttribute("data-year-shift"),10));
+      render();
+    });
+  });
+  const rankSearch = document.getElementById("rank-search");
+  if(rankSearch){
+    rankSearch.addEventListener("input", (e)=>{
+      view.q = e.target.value;
+      const listEl = document.getElementById("rank-list");
+      if(listEl){
+        listEl.innerHTML = view.screen==="leaves-rank" ? leavesRankItems(view.year, view.q) : warningsRankItems(view.q);
+      }
+    });
+  }
 
   let selectedLeaveType = "Casual";
   const leaveRow = document.getElementById("leave-type-row");
