@@ -135,6 +135,83 @@
   .setup-box h3{font-family:'Libre Baskerville',serif; color:var(--navy); margin-top:0;}
   .setup-box code{background:var(--cream); padding:1px 6px; border-radius:6px; font-size:13px;}
   .footer-note{text-align:center; font-size:12px; color:#C7C0B4; font-style:italic; font-family:'Libre Baskerville',serif; margin-top:34px;}
+  /* ---- reports ---- */
+  .rep-tabs{display:flex; gap:6px; margin:10px 0 12px;}
+  .rep-tabs button{flex:1; border:1px solid var(--line); background:var(--card); color:var(--muted); font-size:13px; font-weight:600; padding:10px 1px; border-radius:12px; cursor:pointer; font-family:'Inter',sans-serif;}
+  .rep-tabs button.active{background:var(--navy); color:#fff; border-color:var(--navy);}
+  .rep-tools{display:flex; align-items:center; gap:8px; margin-bottom:12px;}
+  .rep-tools .year-label{min-width:46px;}
+  .rep-tools .pill{border:1px solid var(--line); background:var(--card); color:var(--navy); font-size:12.5px; font-weight:600; padding:8px 12px; border-radius:20px; cursor:pointer; font-family:'Inter',sans-serif;}
+  .rep-tools .pill.on{background:var(--navy); color:#fff; border-color:var(--navy);}
+  .rep-out{display:flex; gap:8px; margin-bottom:12px;}
+  .rep-out button{flex:1; border:1px solid var(--navy); background:var(--card); color:var(--navy); font-size:14px; font-weight:700; padding:12px 6px; border-radius:12px; cursor:pointer; font-family:'Inter',sans-serif;}
+  .rep-out button.main{background:var(--navy); color:#fff;}
+  .rep-out button:disabled{opacity:.6;}
+  .rep-pick{margin-bottom:12px;}
+  .rep-sheet{background:#fff; border:1.5px solid var(--navy); border-radius:12px; overflow:hidden;}
+  .rep-head{background:var(--navy); color:#fff; padding:14px 14px 12px;}
+  .rep-head .kind{font-size:12px; color:#F3E1C2; margin:0 0 3px;}
+  .rep-head h3{font-family:'Libre Baskerville',serif; font-size:19px; margin:0; overflow-wrap:anywhere;}
+  .rep-head p.meta{font-size:12.5px; margin:5px 0 0; color:#DDE3EC;}
+  .rep-body{padding:12px 6px;}
+  @media screen and (max-width:480px){ .rep-sheet{margin:0 -12px;} }
+  table.rep{width:100%; border-collapse:collapse; table-layout:fixed; font-variant-numeric:tabular-nums;}
+  table.rep th, table.rep td{border:1px solid #B9BFC9; padding:9px 3px; text-align:center; font-size:15px; font-weight:700;}
+  table.rep th{font-size:9px; letter-spacing:-.1px; line-height:1.25; padding:8px 0; vertical-align:middle;}
+  table.rep .nm{width:27%; text-align:left; padding-left:5px; padding-right:3px; font-size:12.5px; font-weight:600; overflow-wrap:anywhere;}
+  table.rep th.nm{background:var(--navy); color:#fff; font-size:11px;}
+  table.rep .nm small{display:block; font-weight:500; font-size:11px; color:var(--muted);}
+  table.rep tr.go{cursor:pointer;}
+  table.rep tr.go .nm span{color:var(--navy); text-decoration:underline; text-decoration-color:#C7C0B4; text-underline-offset:3px;}
+  table.rep tr.total td{background:var(--navy); color:#fff; border-color:var(--navy);}
+  table.rep tr.band td{background:#DDE4EF; color:var(--navy); text-align:left; padding:8px 8px; font-size:14px; border-top:2px solid var(--navy);}
+  table.rep tr.band td small{display:inline !important; font-weight:500; font-size:11.5px; color:#4B5568; margin-left:6px;}
+  table.rep tr.sub td{background:#F1EFE8;}
+  table.rep td.z{color:#8B8577; font-weight:500;}
+  .k-leave{background:#F3E1C2; color:#7A4E0D;}
+  .k-warning{background:#F3DCDC; color:#8F2F2F;}
+  .k-conduct{background:#DCE9DF; color:#2F5C40;}
+  .k-points{background:#1B2A41; color:#fff;}
+  table.rep td.pts{background:#FBF6EC; color:var(--navy); font-weight:800;}
+  table.rep td:not(.nm) > small{display:block; font-size:10px; font-weight:500; opacity:.8;}
+  table.rep td.rank{background:var(--navy-soft); color:#fff; font-weight:800;}
+  table.rep:not(.one) .rkc{width:10%;}
+  .k-mistake{background:#DDE4EF; color:#2C4160;}
+  table.rep.one td{font-size:21px; font-family:'Libre Baskerville',serif; padding:10px 2px;}
+  .rep-line{font-size:12.5px; color:#5F594E; margin:8px 0 0; line-height:1.5;}
+  .rep-sec{margin-top:16px;}
+  .rep-sec h4{margin:0; padding:7px 10px; font-size:13.5px; border-radius:8px 8px 0 0; display:flex; justify-content:space-between;}
+  .rep-sec .items{border:1px solid #D5D2C8; border-top:none; border-radius:0 0 8px 8px;}
+  .rep-it{padding:8px 10px; border-top:1px solid #E9E6DE; break-inside:avoid;}
+  .rep-it:first-child{border-top:none;}
+  .rep-it b{font-size:13px;}
+  .rep-it .pend{white-space:nowrap; font-size:11px; color:#8F2F2F; font-weight:600; margin-left:6px;}
+  .rep-it p{margin:3px 0 0; font-size:13px; line-height:1.45; color:#3E4350; overflow-wrap:anywhere; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;}
+  .rep-leaves{display:grid; grid-template-columns:1fr 1fr;}
+  .rep-leaves .rep-it{border-top:1px solid #E9E6DE; min-width:0;}
+  .rep-leaves .rep-it:nth-child(-n+2){border-top:none;}
+  .rep-leaves .rep-it p{-webkit-line-clamp:1; font-size:12px;}
+  .rep-none{padding:9px 10px; font-size:12.5px; color:var(--muted);}
+  @page{size:A4 portrait; margin:11mm;}
+  @media print{
+    *{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    body{background:#fff; padding:0;}
+    #app{max-width:none; padding:0; min-height:0;}
+    .no-print{display:none !important;}
+    .rep-sheet{border-radius:0; overflow:visible; zoom:var(--fit,1);}
+    .rep-line{margin:5px 0 0;}
+    .rep-head h3{font-size:24px;}
+    .rep-head p.meta, .rep-head .kind{font-size:14px;}
+    table.rep th{font-size:13.5px;} table.rep .nm, table.rep th.nm{font-size:15px;} table.rep .nm small{font-size:12.5px;}
+    table.rep th, table.rep td{padding:8px 6px;}
+    table.rep.dense th, table.rep.dense td{padding:5px 6px;}
+    table.rep td:not(.nm) > small{display:inline; margin-right:4px;}
+    table.rep tr{break-inside:avoid;} table.rep tr.band{break-after:avoid;} table.rep tr.go .nm span{text-decoration:none;}
+    .rep-sec{margin-top:12px;} .rep-sec h4{font-size:15px; break-after:avoid;}
+    .rep-it{padding:5px 10px;} .rep-it b, .rep-it p{font-size:13.5px;}
+    .rep-leaves{grid-template-columns:repeat(4,1fr);}
+    .rep-leaves .rep-it:nth-child(-n+4){border-top:none;}
+  }
 </style>
 </head>
 <body>
@@ -160,6 +237,8 @@ const RECORD_TYPES = [
   { key:"mistake", label:"Mistakes", color:"navy-soft" },
   { key:"conduct", label:"Good Conduct", color:"sage" },
 ];
+const ROLES = ["Operator","Admin","Assistant Admin","NW Admin"];
+const roleOf = e => ROLES.includes(e.role) ? e.role : "Operator";
 const LEAVE_TYPES = ["Casual","Sick","Unpaid","Other"];
 
 /* ---------------- state ---------------- */
@@ -170,7 +249,7 @@ let view = { screen:"home" };
 let myName = localStorage.getItem("roster-my-name") || "";
 
 const esc = (s) => (s||"").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-const todayStr = () => new Date().toISOString().slice(0,10);
+const todayStr = () => { const n = new Date(); return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0"); };
 function fmtDate(d){
   if(!d) return "";
   const dt = new Date(d+"T00:00:00");
@@ -228,18 +307,19 @@ async function getOwnerPin(){
     if(doc.exists) return doc.data().pin;
     await db.collection("meta").doc("ownerPin").set({ pin: "1234" });
     return "1234";
-  }catch(e){ return "1234"; }
+  }catch(e){ console.error(e); return null; }   // can't check the PIN, so nobody gets in
 }
 async function setOwnerPinValue(val){
   try{ await db.collection("meta").doc("ownerPin").set({ pin: val }); }catch(e){}
 }
-async function requestOwnerUnlock(){
+async function requestOwnerUnlock(why){
   if(ownerUnlocked) return true;
-  const entered = prompt("Enter Owner PIN to approve this entry");
+  const entered = prompt("Enter Owner PIN to "+(why||"continue"));
   if(entered===null) return false;
   const correct = await getOwnerPin();
+  if(correct===null){ alert("The PIN could not be checked. Please check your internet and try again."); return false; }
   if(entered.trim()===correct){ ownerUnlocked = true; return true; }
-  alert("Incorrect PIN — only the Owner can approve entries.");
+  alert("Incorrect PIN — only the Owner can do this.");
   return false;
 }
 function ownerChangePin(){
@@ -247,6 +327,7 @@ function ownerChangePin(){
     const current = prompt("Enter the current Owner PIN");
     if(current===null) return;
     const correct = await getOwnerPin();
+    if(correct===null){ alert("The PIN could not be checked. Please check your internet and try again."); return; }
     if(current.trim()!==correct){ alert("Incorrect current PIN."); return; }
     const next = prompt("Enter the new Owner PIN (at least 4 digits)");
     if(next===null || next.trim().length<4){ if(next!==null) alert("PIN must be at least 4 digits."); return; }
@@ -260,8 +341,17 @@ function addEmployee(station, name){
   if(!name.trim() || !db) return;
   db.collection("employees").add({ name:name.trim(), station, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
 }
-function deleteEmployee(id){
+async function setRole(id, role){
   if(!db) return;
+  if(await requestOwnerUnlock("change this role")){
+    try{ await db.collection("employees").doc(id).update({ role }); return; }
+    catch(e){ console.error(e); alert("The role could not be saved. Please try again."); }
+  }
+  render();
+}
+async function deleteEmployee(id){
+  if(!db) return;
+  if(!(await requestOwnerUnlock("remove this employee"))) return;
   if(!confirm("Remove this employee and all their records?")) return;
   db.collection("employees").doc(id).delete();
   empRecords(id).forEach(r=> db.collection("records").doc(r.id).delete());
@@ -277,12 +367,17 @@ function addRecord(employeeId, employeeName, station, type, payload){
 }
 async function toggleVerify(id, current){
   if(!db) return;
-  const ok = await requestOwnerUnlock();
+  const ok = await requestOwnerUnlock(current ? "undo this approval" : "approve this entry");
   if(!ok) return;
   db.collection("records").doc(id).update({ verified: !current });
 }
-function deleteRecord(id){
+async function deleteRecord(id){
   if(!db) return;
+  const rec = records.find(r=>r.id===id);
+  if(!rec) return;
+  // Approved entries can only be deleted by the Owner.
+  if(rec.verified && !(await requestOwnerUnlock("delete this approved entry"))) return;
+  if(!confirm("Delete this entry? This cannot be undone.")) return;
   db.collection("records").doc(id).delete();
 }
 function setMyName(v){
@@ -307,6 +402,7 @@ function render(){
   else if(view.screen==="pending") app.innerHTML = renderPending();
   else if(view.screen==="leaves-rank") app.innerHTML = renderLeavesRank();
   else if(view.screen==="warnings-rank") app.innerHTML = renderWarningsRank();
+  else if(view.screen==="report") app.innerHTML = renderReport();
   attachHandlers();
 }
 
@@ -350,6 +446,11 @@ function renderHome(){
       <div class="stat"><div class="lbl">Warnings this month</div><div class="val">${warnMonth}</div></div>
     </div>
 
+    <div class="rank-row" data-report="all">
+      <div class="icon-badge k-mistake">📊</div>
+      <div><p class="name">Reports 🔒</p><p class="desc">Owner only. View, save as JPG or print</p></div>
+      <div class="chev">›</div>
+    </div>
     <div class="rank-row" data-open-leaves-rank="1">
       <div class="icon-badge" style="background:var(--amber-light); color:var(--amber)">📅</div>
       <div><p class="name">Leaves — Ranked</p><p class="desc">All employees, highest first, by year</p></div>
@@ -378,6 +479,7 @@ function renderHome(){
   });
   html += `</div>
     <p class="footer-note">✦ every station, one register</p>
+    ${ownerUnlocked ? `<p style="text-align:center; margin-top:14px;"><button class="verify-btn" id="owner-lock">🔓 Owner access is on. Tap to lock</button></p>` : ""}
     <p style="text-align:center; margin-top:10px;"><a href="#" id="owner-pin-link" style="font-size:11px; color:#A69F91; text-decoration:underline;">Owner PIN settings</a></p>
   `;
   return html;
@@ -389,6 +491,7 @@ function renderStation(station){
     <div class="back-row">
       <div class="back-btn" data-back-home="1">←</div>
       <div class="back-title"><h2>${esc(station)}</h2><p>${list.length} ${list.length===1?'employee':'employees'}</p></div>
+      ${ownerUnlocked ? `<button class="verify-btn" data-report="station" data-id="${esc(station)}">📊 Report</button>` : ""}
     </div>
 
     <div class="add-row">
@@ -410,6 +513,7 @@ function renderStation(station){
           <div>
             <p class="emp-name">${esc(e.name)}</p>
             <p class="emp-meta">
+              ${roleOf(e)!=="Operator" ? `<span class="badge k-mistake">${roleOf(e)}</span>` : ``}
               ${warnCount>0 ? `<span class="badge warn">${warnCount} warning${warnCount>1?'s':''}</span>` : ``}
               ${leaveThisMonth>0 ? `<span class="badge leave">${leaveThisMonth} leave${leaveThisMonth>1?'s':''} this mo.</span>` : ``}
               ${warnCount===0 && leaveThisMonth===0 ? `<span style="color:#A69F91">no records yet</span>` : ``}
@@ -437,9 +541,13 @@ function renderEmployee(employeeId, tab){
     <div class="back-row">
       <div class="back-btn" data-back-station="${esc(emp.station)}">←</div>
       <div class="back-title"><h2>${esc(emp.name)}</h2><p>${esc(emp.station)}</p></div>
+      ${ownerUnlocked ? `<button class="verify-btn" data-report="employee" data-id="${emp.id}">📊 Report</button>` : ""}
       <button class="del-x" data-del-emp="${emp.id}">🗑</button>
     </div>
 
+    <div class="name-card"><label for="emp-role">Role</label>
+      <select id="emp-role" data-id="${emp.id}">${ROLES.map(r=>`<option ${r===roleOf(emp)?"selected":""}>${r}</option>`).join("")}</select>
+    </div>
     <div class="tab-row">
   `;
   RECORD_TYPES.forEach(rt=>{
@@ -609,8 +717,326 @@ function renderWarningsRank(){
   `;
 }
 
+/* ---------------- reports ---------------- */
+const REPORT_COLS = [
+  { key:"leave", label:"Leaves", one:"Leave" },
+  { key:"warning", label:"Warnings", one:"Warning" },
+  { key:"mistake", label:"Mistakes", one:"Mistake" },
+  { key:"conduct", label:"Good Conduct", one:"Good Conduct" },
+];
+/* Rank points, 100 in all. */
+const MARKS = {
+  warning:{ max:50, each:-5 },    // full marks, minus 5 per warning
+  mistake:{ max:20, each:-1 },    // full marks, minus 1 per mistake
+  conduct:{ max:20, each:1 },     // starts at 0, plus 1 per good conduct
+  leave:{ max:10, each:-0.5 },    // full marks at zero leaves, none at 20 or more
+};
+const MARKS_TOTAL = Object.values(MARKS).reduce((t,m)=>t+m.max,0);
+const marksFor = (k,n) => { const m=MARKS[k]; return Math.min(m.max, Math.max(0, (m.each<0 ? m.max : 0) + n*m.each)); };
+const pointsOf = r => Object.keys(MARKS).reduce((t,k)=>t+marksFor(k,r[k]),0);
+const fmtPts = p => p===null ? "–" : Number.isInteger(p) ? String(p) : p.toFixed(1);
+const marksNote = () => "Points out of "+MARKS_TOTAL+": warnings 50 (−5 each), mistakes 20 (−1 each), good conduct 20 (+1 each), leaves 10 (−½ each, zero at 20). Total rows show the average.";
+const inPeriod = r => view.period==="all" || yearOf(r.date)===view.period;
+const periodLabel = () => view.period==="all" ? "All time" : "Year "+view.period;
+const plural = (n,w) => n+" "+w+(n===1?"":"s");
+
+// One row per employee. Records follow the employee's current station.
+function reportRows(){
+  const rows = {};
+  const blank = (id,name,station,removed,role) => ({ id, role:role||"Operator", group:(role||"Operator")==="Operator" ? station : "*admins", name:name||"Unknown", station:station||"", removed, leave:0, warning:0, conduct:0, mistake:0, pending:0 });
+  employees.forEach(e=>{ rows[e.id] = blank(e.id, e.name, e.station, false, roleOf(e)); });
+  records.filter(inPeriod).forEach(r=>{
+    const row = rows[r.employeeId] || (rows[r.employeeId] = blank(r.employeeId, r.employeeName, r.station, true));
+    if(REPORT_COLS.some(c=>c.key===r.type)){ row[r.type]++; if(!r.verified) row.pending++; }
+  });
+  const list = Object.values(rows);
+  list.forEach(r=>{ r.points = r.removed ? null : pointsOf(r); r.rank = null; });
+  // Operators are ranked inside their station, admins among themselves. Equal points share a rank.
+  list.forEach(r=>{ if(!r.removed) r.rank = 1 + list.filter(o=>!o.removed && o.group===r.group && o.points>r.points).length; });
+  return list;
+}
+function sumRows(rows){
+  const t = { leave:0, warning:0, conduct:0, mistake:0, pending:0 };
+  rows.forEach(r=> Object.keys(t).forEach(k=> t[k]+=r[k]));
+  const active = rows.filter(r=>!r.removed);
+  t.points = active.length ? Math.round(active.reduce((a,r)=>a+r.points,0)/active.length*10)/10 : null;
+  return t;
+}
+const headCells = () => REPORT_COLS.map(c=>`<th class="k-${c.key}">${c.label}</th>`).join("") + `<th class="k-points">Points</th><th class="k-points rkc">Rank</th>`;
+const numCells = (r,isTotal) => REPORT_COLS.map(c=>`<td class="${!isTotal && r[c.key]===0 ? 'z':''}">${r[c.key]}</td>`).join("") + `<td class="${isTotal ? "":"pts"}">${isTotal ? "<small>avg</small>":""}${fmtPts(r.points)}</td><td class="${isTotal ? "":"rank"}">${isTotal ? "" : (r.rank || "–")}</td>`;
+const pendingLine = n => n>0 ? `<p class="rep-line">Includes ${n} ${n===1?'entry':'entries'} still waiting for Owner approval.</p>` : "";
+function sheet(kind, title, meta, body){
+  return `<div class="rep-sheet">
+    <div class="rep-head"><p class="kind">${kind}</p><h3>${esc(title)}</h3><p class="meta">${meta} · ${periodLabel()} · Prepared ${fmtDate(todayStr())}</p></div>
+    <div class="rep-body">${body}</div></div>`;
+}
+
+const marksLine = r => REPORT_COLS.map(c=>`${c.label} ${fmtPts(marksFor(c.key,r[c.key]))}/${MARKS[c.key].max}`).join(" · ");
+function stationNames(rows){
+  const names = STATIONS.map(s=>s.name);
+  rows.forEach(r=>{ if(r.station && !names.includes(r.station)) names.push(r.station); });
+  return names;
+}
+const isAdminRow = r => r.group==="*admins";
+const inOrder = rows => rows.slice().sort((a,b)=> (a.rank||1e9)-(b.rank||1e9) || a.warning-b.warning || a.name.localeCompare(b.name));
+const rowsOf = (rows,station) => inOrder(rows.filter(r=>r.station===station && !isAdminRow(r)));
+const adminRows = () => inOrder(reportRows().filter(isAdminRow));
+function rankText(row){
+  const n = reportRows().filter(r=>!r.removed && r.group===row.group).length;
+  return `Rank ${row.rank} of ${n} `+(isAdminRow(row) ? "among Admins" : "in "+row.station);
+}
+const staffCount = rows => plural(rows.filter(r=>!r.removed).length,"employee");
+const empRowHtml = r => r.removed
+  ? `<tr><td class="nm">${esc(r.name)}<small>removed</small></td>${numCells(r)}</tr>`
+  : `<tr class="go" data-rep-go="employee" data-id="${esc(r.id)}"><td class="nm"><span>${esc(r.name)}</span>${isAdminRow(r) ? `<small>${r.role}, ${esc(r.station)}</small>` : ""}</td>${numCells(r)}</tr>`;
+
+function reportAll(){
+  const rows = reportRows().filter(r=>!isAdminRow(r)), names = stationNames(rows), total = sumRows(rows);
+  const body = names.map(n=>{
+    const mine = rowsOf(rows,n);
+    return `<tr class="band"><td colspan="7">${esc(n)}<small>${staffCount(mine)}</small></td></tr>` + mine.map(empRowHtml).join("") +
+      (mine.length ? `<tr class="sub"><td class="nm">Total</td>${numCells(sumRows(mine),true)}</tr>` : "");
+  }).join("");
+  return sheet("All stations summary", "All Stations", plural(names.length,"station")+" · "+staffCount(rows),
+    `<table class="rep"><thead><tr><th class="nm">Employee</th>${headCells()}</tr></thead><tbody>${body}
+     <tr class="total"><td class="nm">Grand total</td>${numCells(total,true)}</tr></tbody></table><p class="rep-line">${marksNote()}</p>${pendingLine(total.pending)}`);
+}
+function reportStation(station){
+  const rows = rowsOf(reportRows(), station), total = sumRows(rows);
+  return sheet("Station summary", station, staffCount(rows),
+    rows.length===0 ? `<p class="rep-none">No employees at this station yet.</p>` :
+    `<table class="rep ${rows.length>22?"dense":""}"><thead><tr><th class="nm">Employee</th>${headCells()}</tr></thead><tbody>${rows.map(empRowHtml).join("")}
+     <tr class="total"><td class="nm">Total</td>${numCells(total,true)}</tr></tbody></table><p class="rep-line">${marksNote()}</p>${pendingLine(total.pending)}`);
+}
+function reportAdmins(){
+  const rows = adminRows(), total = sumRows(rows);
+  return sheet("Admins summary", "Admins, Assistant Admins and NW Admins", plural(rows.length,"person").replace("persons","people"),
+    rows.length===0 ? `<p class="rep-none">No admins marked yet. Open a person's page and set their Role.</p>` :
+    `<table class="rep"><thead><tr><th class="nm">Name</th>${headCells()}</tr></thead><tbody>${rows.map(empRowHtml).join("")}
+     <tr class="total"><td class="nm">Total</td>${numCells(total,true)}</tr></tbody></table><p class="rep-line">${marksNote()}</p>${pendingLine(total.pending)}`);
+}
+function reportEmployee(id){
+  const emp = employees.find(e=>e.id===id);
+  if(!emp) return `<p class="empty-msg">Choose an employee above.</p>`;
+  const row = reportRows().find(r=>r.id===id);
+  const mine = empRecords(id).filter(inPeriod).sort((a,b)=> (a.date||"").localeCompare(b.date||""));
+  const pend = r => r.verified ? "" : `<span class="pend">Pending</span>`;
+  const byType = LEAVE_TYPES.map(t=>[t, mine.filter(r=>r.type==="leave" && r.leaveType===t).length]).filter(x=>x[1]>0).map(x=>x[0]+" "+x[1]).join(" · ");
+  let body = `<table class="rep one"><thead><tr>${headCells()}</tr></thead><tbody><tr>${numCells(row)}</tr></tbody></table>
+    <p class="rep-line"><b>${esc(rankText(row))}</b> · ${fmtPts(row.points)} of ${MARKS_TOTAL} points</p>
+    <p class="rep-line"><b>Marks:</b> ${marksLine(row)}</p>
+    ${byType ? `<p class="rep-line"><b>Leaves by type:</b> ${byType}</p>` : ""}${pendingLine(row.pending)}`;
+  ["warning","mistake","conduct","leave"].forEach(k=>{
+    const c = REPORT_COLS.find(x=>x.key===k);
+    const list = mine.filter(r=>r.type===k);
+    body += `<div class="rep-sec"><h4 class="k-${k}"><span>${c.label}</span><span>${list.length}</span></h4>
+      <div class="items ${k==="leave" && list.length ? "rep-leaves":""}">` +
+      (list.length===0 ? `<div class="rep-none">None recorded.</div>` : list.map((r,i)=> k==="leave"
+        ? `<div class="rep-it"><b>${i+1}. ${fmtDate(r.date)}</b>${pend(r)}<p>${esc(r.leaveType||"Leave")}${r.note ? " – "+esc(r.note) : ""}</p></div>`
+        : `<div class="rep-it"><b>${c.one} No. ${i+1} – ${fmtDate(r.date)}</b>${pend(r)}<p>${esc(r.note)}</p></div>`).join("")) + `</div></div>`;
+  });
+  return sheet("Employee record summary", emp.name, (roleOf(emp)==="Operator" ? "" : roleOf(emp)+" · ")+esc(emp.station), body);
+}
+
+function renderReport(){
+  if(!ownerUnlocked){ view = {screen:"home"}; return renderHome(); }
+  const k = view.kind;
+  const opt = (v,l,sel) => `<option value="${esc(v)}" ${v===sel?"selected":""}>${esc(l)}</option>`;
+  let pick = "";
+  if(k==="station") pick = `<select class="rep-pick" id="rep-pick" aria-label="Station">${STATIONS.map(s=>opt(s.name,s.name,view.id)).join("")}</select>`;
+  if(k==="employee") pick = `<select class="rep-pick" id="rep-pick" aria-label="Employee"><option value="">Choose an employee…</option>${STATIONS.map(s=>{
+    const l = employees.filter(e=>e.station===s.name && roleOf(e)==="Operator").sort((a,b)=>(a.name||"").localeCompare(b.name||""));
+    return l.length ? `<optgroup label="${esc(s.name)}">${l.map(e=>opt(e.id,e.name||"",view.id)).join("")}</optgroup>` : "";
+  }).join("")}${employees.some(e=>roleOf(e)!=="Operator") ? `<optgroup label="Admins">${employees.filter(e=>roleOf(e)!=="Operator").sort((a,b)=>(a.name||"").localeCompare(b.name||"")).map(e=>opt(e.id,e.name||"",view.id)).join("")}</optgroup>` : ""}</select>`;
+  const canPrint = k!=="employee" || employees.some(e=>e.id===view.id);
+  return `<div class="no-print">
+    <div class="back-row"><div class="back-btn" data-rep-back="1">←</div><div class="back-title"><h2>Reports</h2><p>Leaves, warnings, mistakes, good conduct and rank</p></div></div>
+    <div class="rep-tabs">${[["all","All stations"],["station","Station"],["admins","Admins"],["employee","Employee"]].map(t=>`<button data-rep-tab="${t[0]}" class="${k===t[0]?"active":""}">${t[1]}</button>`).join("")}</div>
+    <div class="rep-tools">
+      ${view.period==="all" ? `<button class="pill" data-rep-period="${new Date().getFullYear()}">By year</button>` : `<button class="year-arrow" data-rep-period="${+view.period-1}" aria-label="Previous year">‹</button><div class="year-label">${view.period}</div><button class="year-arrow" data-rep-period="${+view.period+1}" aria-label="Next year">›</button>`}
+      <button class="pill ${view.period==="all"?"on":""}" data-rep-period="all">All time</button>
+    </div>${pick}
+    ${canPrint ? `<div class="rep-out"><button class="main" id="rep-jpg">Download JPG</button><button id="rep-print">Print / PDF</button></div>` : ""}</div>` + (k==="all" ? reportAll() : k==="station" ? reportStation(view.id) : k==="admins" ? reportAdmins() : reportEmployee(view.id));
+}
+async function openReport(kind, id){
+  if(!(await requestOwnerUnlock("open the reports"))) return;
+  const period = view.screen==="report" ? view.period : String(new Date().getFullYear());
+  view = { screen:"report", kind, id: id || (kind==="station" ? STATIONS[0].name : ""), period, back:view };
+  render(); window.scrollTo(0,0);
+}
+function reportName(){
+  const emp = employees.find(e=>e.id===view.id);
+  const who = view.kind==="all" ? "All Stations" : view.kind==="admins" ? "Admins" : view.kind==="station" ? view.id : emp.name+" "+emp.station;
+  return ("Report "+who+" "+(view.period==="all" ? "All time" : view.period)).replace(/[\\/:*?"<>|]/g," ");
+}
+function printReport(){
+  const old = document.title;
+  document.title = reportName();
+  window.addEventListener("afterprint", ()=>{ document.title = old; }, { once:true });
+  window.print();
+}
+
+/* ---- JPG: the open report drawn on a canvas, so it needs no extra library ---- */
+const JPG_COL = { leave:["#F3E1C2","#7A4E0D"], warning:["#F3DCDC","#8F2F2F"], conduct:["#DCE9DF","#2F5C40"], mistake:["#DDE4EF","#2C4160"] };
+function drawReport(c, W, H){
+  const P=40, IN=W-2*P, NAVY="#1B2A41", LINE="#B9BFC9";
+  let y=0;
+  const font = (px,w,serif) => { c.font = `${w} ${px}px ${serif ? "'Libre Baskerville',serif" : "Inter,Arial,sans-serif"}`; };
+  const box = (x,yy,w,h,fill,line) => { if(fill){ c.fillStyle=fill; c.fillRect(x,yy,w,h); } if(line){ c.strokeStyle=line; c.lineWidth=1.5; c.strokeRect(x,yy,w,h); } };
+  const cutTo = (t,max) => { t=String(t); if(c.measureText(t).width<=max) return t; const a=Array.from(t); while(a.length && c.measureText(a.join("")+"…").width>max) a.pop(); return a.join("").trimEnd()+"…"; };
+  const text = (t,x,yy,color,align,max) => { c.fillStyle=color; c.textAlign=align||"left"; c.fillText(max ? cutTo(t,max) : t, x, yy); };
+  const wrap = (t,max,n) => {
+    const words = String(t||"").split(/\s+/).filter(Boolean), out=[]; let line="";
+    words.forEach((w,i)=>{
+      if(out.length===n) return;
+      const next = line ? line+" "+w : w;
+      if(!line || c.measureText(next).width<=max){ line=next; return; }
+      if(out.length===n-1){ out.push(cutTo(line+" "+words.slice(i).join(" "),max)); line=""; }
+      else { out.push(line); line=w; }
+    });
+    if(line && out.length<n) out.push(line);
+    return out.map(l=>cutTo(l,max));
+  };
+  c.textBaseline="middle";
+  box(0,0,W,H,"#FFFFFF");
+  const head = (kind,title,meta) => {
+    box(0,0,W,170,NAVY);
+    font(24,500); text(kind,P,38,"#F3E1C2");
+    font(44,700,true); text(title,P,86,"#FFFFFF","left",IN);
+    font(24,500); text(meta+" · "+periodLabel()+" · Prepared "+fmtDate(todayStr()),P,138,"#DDE3EC","left",IN);
+    y=200;
+  };
+  const NM=IN*.32, CW=(IN-NM)/5.7, RW=CW*.7;
+  const nums = (r,h,color,line,fill) => REPORT_COLS.forEach((k,i)=>{
+    const x=P+NM+i*CW; box(x,y,CW,h,fill,line); font(25,700); text(r[k.key],x+CW/2,y+h/2+1, color || (r[k.key]===0 ? "#8B8577" : "#1E2430"),"center");
+    if(i===3){ const px=x+CW; box(px,y,CW,h,fill||"#FBF6EC",line); font(26,800); text((color?"avg ":"")+fmtPts(r.points),px+CW/2,y+h/2+1,color||NAVY,"center"); box(px+CW,y,RW,h,color ? fill : "#2C4160",line); if(!color) text(r.rank||"–",px+CW+RW/2,y+h/2+1,"#FFFFFF","center"); }
+  });
+  const heads = (label) => {
+    box(P,y,NM,58,NAVY,LINE); font(24,700); text(label,P+16,y+30,"#FFFFFF");
+    REPORT_COLS.forEach((k,i)=>{ const x=P+NM+i*CW; box(x,y,CW,58,JPG_COL[k.key][0],LINE); font(18,700); text(k.label,x+CW/2,y+30,JPG_COL[k.key][1],"center",CW-6); });
+    box(P+NM+4*CW,y,CW,58,NAVY,LINE); text("Points",P+NM+4.5*CW,y+30,"#FFFFFF","center"); box(P+NM+5*CW,y,RW,58,NAVY,LINE); text("Rank",P+NM+5*CW+RW/2,y+30,"#FFFFFF","center");
+    y+=58;
+  };
+  const person = r => { const h=isAdminRow(r)?72:50; box(P,y,NM,h,"#FFFFFF",LINE); if(h>50){ font(20,500); text(r.role+", "+r.station,P+16,y+52,"#5F594E","left",NM-28); } font(24,600); text(r.name+(r.removed?" (removed)":""),P+16,y+26,"#1E2430","left",NM-28); nums(r,h,null,LINE); y+=h; };
+  const totals = (label,r,dark) => { const f=dark?NAVY:"#F1EFE8", t=dark?"#FFFFFF":"#1E2430"; box(P,y,NM,54,f,dark?NAVY:LINE); font(24,700); text(label,P+16,y+28,t,"left",NM-28); nums(r,54,t,dark?NAVY:LINE,f); y+=54; };
+  const pending = n => { if(n>0){ font(22,500); text(`Includes ${n} ${n===1?"entry":"entries"} still waiting for Owner approval.`,P,y+30,"#5F594E"); y+=44; } };
+
+  if(view.kind==="employee"){
+    const emp = employees.find(e=>e.id===view.id), row = reportRows().find(r=>r.id===view.id);
+    const mine = empRecords(view.id).filter(inPeriod).sort((a,b)=>(a.date||"").localeCompare(b.date||""));
+    head("Employee record summary",emp.name,(roleOf(emp)==="Operator" ? "" : roleOf(emp)+" · ")+emp.station);
+    REPORT_COLS.forEach((k,i)=>{ const w=IN/6,x=P+i*w; box(x,y,w,54,JPG_COL[k.key][0],LINE); font(23,700); text(k.label,x+w/2,y+28,JPG_COL[k.key][1],"center"); box(x,y+54,w,76,"#FFFFFF",LINE); font(40,700,true); text(row[k.key],x+w/2,y+93,"#1E2430","center"); });
+    { const w=IN/6,x=P+4*w; box(x+w,y,w,54,NAVY,LINE); font(23,700); text("Rank",x+w*1.5,y+28,"#FFFFFF","center"); box(x+w,y+54,w,76,"#2C4160",LINE); font(40,700,true); text(row.rank,x+w*1.5,y+93,"#FFFFFF","center"); box(x,y,w,54,NAVY,LINE); font(24,700); text("Points",x+w/2,y+28,"#FFFFFF","center"); box(x,y+54,w,76,"#FBF6EC",LINE); font(40,700,true); text(fmtPts(row.points),x+w/2,y+93,NAVY,"center"); }
+    y+=130;
+    font(23,700); text(`${rankText(row)} · ${fmtPts(row.points)} of ${MARKS_TOTAL} points`,P,y+30,NAVY,"left",IN); y+=36;
+    font(22,500); text("Marks: "+marksLine(row),P,y+30,"#5F594E","left",IN); y+=36;
+    const types = LEAVE_TYPES.map(t=>[t,mine.filter(r=>r.type==="leave"&&r.leaveType===t).length]).filter(x=>x[1]).map(x=>x.join(" ")).join(" · ");
+    if(types){ font(22,500); text("Leaves by type: "+types,P,y+30,"#5F594E"); y+=40; }
+    pending(row.pending);
+    ["warning","mistake","conduct","leave"].forEach(k=>{
+      const col=REPORT_COLS.find(x=>x.key===k), list=mine.filter(r=>r.type===k);
+      y+=22; box(P,y,IN,48,JPG_COL[k][0]); font(25,700); text(col.label,P+16,y+25,JPG_COL[k][1]); text(list.length,P+IN-16,y+25,JPG_COL[k][1],"right"); y+=48;
+      const top=y;
+      if(!list.length){ font(22,500); text("None recorded.",P+16,y+26,"#7C7568"); y+=52; }
+      else if(k==="leave"){
+        const w=IN/4;
+        list.forEach((r,i)=>{ const x=P+(i%4)*w+16, yy=y+Math.floor(i/4)*74;
+          if(i%4===0 && i) box(P,yy,IN,1.5,"#E9E6DE");
+          font(21,700); text(`${i+1}. ${fmtDate(r.date)}`,x,yy+24,"#1E2430","left",w-24);
+          font(20,500); text((r.leaveType||"Leave")+(r.verified?"":" (pending)")+(r.note?" – "+r.note:""),x,yy+52,"#3E4350","left",w-24); });
+        y+=Math.ceil(list.length/4)*74;
+      } else list.forEach((r,i)=>{
+        if(i) box(P,y,IN,1.5,"#E9E6DE");
+        font(22,700); text(`${col.one} No. ${i+1} – ${fmtDate(r.date)}${r.verified?"":"  (pending)"}`,P+16,y+26,"#1E2430");
+        font(22,500); const lines=wrap(r.note,IN-32,2); lines.forEach((l,j)=>text(l,P+16,y+58+j*30,"#3E4350"));
+        y+=48+lines.length*30;
+      });
+      box(P,top,IN,y-top,null,"#D5D2C8");
+    });
+  } else if(view.kind==="admins"){
+    const rows=adminRows(), total=sumRows(rows);
+    head("Admins summary","Admins, Assistant Admins and NW Admins",plural(rows.length,"person").replace("persons","people"));
+    heads("Name"); rows.forEach(person); totals("Total",total,true);
+    font(21,500); wrap(marksNote(),IN,2).forEach(l=>{ text(l,P,y+30,"#5F594E"); y+=32; });
+    pending(total.pending);
+  } else {
+    const rows=reportRows().filter(r=>!isAdminRow(r)), one=view.kind==="station", names=one?[view.id]:stationNames(rows);
+    const shown=one?rowsOf(rows,view.id):rows, total=sumRows(shown);
+    head(one?"Station summary":"All stations summary", one?view.id:"All Stations", (one?"":plural(names.length,"station")+" · ")+staffCount(shown));
+    heads("Employee");
+    names.forEach(n=>{
+      const mine=rowsOf(rows,n);
+      if(!one){ box(P,y,IN,54,"#DDE4EF",LINE); box(P,y,IN,3,NAVY); font(27,700); text(n,P+16,y+29,NAVY); const w=c.measureText(n).width; font(21,500); text(staffCount(mine),P+30+w,y+30,"#4B5568"); y+=54; }
+      mine.forEach(person);
+      if(!one && mine.length) totals("Total",sumRows(mine),false);
+    });
+    totals(one?"Total":"Grand total",total,true);
+    font(21,500); wrap(marksNote(),IN,2).forEach(l=>{ text(l,P,y+30,"#5F594E"); y+=32; });
+    pending(total.pending);
+  }
+  y+=36;
+  box(1,1,W-2,(H||y)-2,null,NAVY);
+  return Math.ceil(y);
+}
+// Employee and station reports shrink to stay on one A4 page (never below 60%).
+window.addEventListener("beforeprint", ()=>{
+  const el=document.querySelector(".rep-sheet");
+  if(!el || view.screen!=="report" || view.kind==="all") return;
+  if(view.kind==="employee" && !employees.some(e=>e.id===view.id)) return;
+  const tall=drawReport(document.createElement("canvas").getContext("2d"),1240,0)/1240;
+  el.style.setProperty("--fit", Math.max(.6, Math.min(1, 1.18/tall)).toFixed(3));
+});
+async function makeJpg(){
+  try{ await Promise.all(["500 24px Inter","600 24px Inter","700 24px Inter","700 44px 'Libre Baskerville'"].map(f=>document.fonts.load(f))); }catch(e){}
+  const W=1240, cv=document.createElement("canvas"), c=cv.getContext("2d");
+  cv.width=cv.height=1;
+  const H=drawReport(c,W,0);
+  const k=Math.min(1, Math.sqrt(16000000/(W*H)), 16000/H);   // stay inside phone canvas limits
+  cv.width=Math.floor(W*k); cv.height=Math.floor(H*k);
+  c.scale(k,k); drawReport(c,W,H);
+  return new Promise((ok,no)=>cv.toBlob(b=> b ? ok(b) : no(new Error("no image")),"image/jpeg",.92));
+}
+async function downloadJpg(){
+  const btn=document.getElementById("rep-jpg"), name=reportName()+".jpg";
+  btn.disabled=true; btn.textContent="Preparing…";
+  try{ await saveJpg(await makeJpg(), name); }
+  catch(e){ if(e.name!=="AbortError"){ console.error(e); alert("The JPG could not be made. Please try again."); } }
+  btn.disabled=false; btn.textContent="Download JPG";
+}
+async function saveJpg(blob, name){
+  const file=new File([blob],name,{type:"image/jpeg"});
+  // iPhone home-screen apps can't download directly, so use the share sheet (Save Image)
+  if(/iPhone|iPad/.test(navigator.userAgent) && navigator.canShare && navigator.canShare({files:[file]})) return navigator.share({files:[file]});
+  const a=document.createElement("a"), url=URL.createObjectURL(blob);
+  a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function attachReportHandlers(){
+  const lock = document.getElementById("owner-lock");
+  if(lock) lock.addEventListener("click", ()=>{ ownerUnlocked = false; render(); });
+  const role = document.getElementById("emp-role");
+  if(role) role.addEventListener("change", ()=> setRole(role.getAttribute("data-id"), role.value));
+  const on = (sel,fn) => document.querySelectorAll(sel).forEach(el=> el.addEventListener("click", ()=>fn(el)));
+  on("[data-report]", el=> openReport(el.getAttribute("data-report"), el.getAttribute("data-id")));
+  on("[data-rep-go]", el=> openReport(el.getAttribute("data-rep-go"), el.getAttribute("data-id")));
+  on("[data-rep-back]", ()=>{ view = view.back || {screen:"home"}; render(); window.scrollTo(0,0); });
+  on("[data-rep-tab]", el=>{
+    const kind = el.getAttribute("data-rep-tab");
+    if(kind===view.kind) return;
+    const emp = employees.find(e=>e.id===view.id);
+    view = Object.assign({}, view, { kind, id: kind==="station" ? (emp ? emp.station : STATIONS[0].name) : "" });
+    render();
+  });
+  on("[data-rep-period]", el=>{ view.period = el.getAttribute("data-rep-period"); render(); });
+  on("#rep-print", printReport);
+  on("#rep-jpg", downloadJpg);
+  const pick = document.getElementById("rep-pick");
+  if(pick) pick.addEventListener("change", ()=>{ view.id = pick.value; render(); });
+}
+
 /* ---------------- events ---------------- */
 function attachHandlers(){
+  attachReportHandlers();
   const nameInput = document.getElementById("my-name");
   if(nameInput) nameInput.addEventListener("change", e=> setMyName(e.target.value));
 
