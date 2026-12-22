@@ -143,6 +143,7 @@
   .rep-tools .year-label{min-width:46px;}
   .rep-tools .pill{border:1px solid var(--line); background:var(--card); color:var(--navy); font-size:12.5px; font-weight:600; padding:8px 12px; border-radius:20px; cursor:pointer; font-family:'Inter',sans-serif;}
   .rep-tools .pill.on{background:var(--navy); color:#fff; border-color:var(--navy);}
+  .rep-yr{font-size:13.5px; font-weight:600; color:var(--navy); margin-right:4px;}
   .rep-out{display:flex; gap:8px; margin-bottom:12px;}
   .rep-out button{flex:1; border:1px solid var(--navy); background:var(--card); color:var(--navy); font-size:14px; font-weight:700; padding:12px 6px; border-radius:12px; cursor:pointer; font-family:'Inter',sans-serif;}
   .rep-out button.main{background:var(--navy); color:#fff;}
@@ -735,9 +736,10 @@ const MARKS_TOTAL = Object.values(MARKS).reduce((t,m)=>t+m.max,0);
 const marksFor = (k,n) => { const m=MARKS[k]; return Math.min(m.max, Math.max(0, (m.each<0 ? m.max : 0) + n*m.each)); };
 const pointsOf = r => Object.keys(MARKS).reduce((t,k)=>t+marksFor(k,r[k]),0);
 const fmtPts = p => p===null ? "–" : Number.isInteger(p) ? String(p) : p.toFixed(1);
-const marksNote = () => "Points out of "+MARKS_TOTAL+": warnings 50 (−5 each), mistakes 20 (−1 each), good conduct 20 (+1 each), leaves 10 (−½ each, zero at 20). Total rows show the average.";
-const inPeriod = r => view.period==="all" || yearOf(r.date)===view.period;
-const periodLabel = () => view.period==="all" ? "All time" : "Year "+view.period;
+const marksNote = () => "Points out of "+MARKS_TOTAL+": warnings 50 (−5 each), mistakes 20 (−1 each), good conduct 20 (+1 each), leaves 10 (−½ each, zero at 20). Leaves reset each year. Total rows show the average.";
+// Leaves reset every year. Warnings, mistakes and good conduct count from the start of the job to date.
+const inPeriod = r => r.type!=="leave" || yearOf(r.date)===view.period;
+const periodLabel = () => "Leaves of "+view.period+", other records to date";
 const plural = (n,w) => n+" "+w+(n===1?"":"s");
 
 // One row per employee. Records follow the employee's current station.
@@ -853,8 +855,8 @@ function renderReport(){
     <div class="back-row"><div class="back-btn" data-rep-back="1">←</div><div class="back-title"><h2>Reports</h2><p>Leaves, warnings, mistakes, good conduct and rank</p></div></div>
     <div class="rep-tabs">${[["all","All stations"],["station","Station"],["admins","Admins"],["employee","Employee"]].map(t=>`<button data-rep-tab="${t[0]}" class="${k===t[0]?"active":""}">${t[1]}</button>`).join("")}</div>
     <div class="rep-tools">
-      ${view.period==="all" ? `<button class="pill" data-rep-period="${new Date().getFullYear()}">By year</button>` : `<button class="year-arrow" data-rep-period="${+view.period-1}" aria-label="Previous year">‹</button><div class="year-label">${view.period}</div><button class="year-arrow" data-rep-period="${+view.period+1}" aria-label="Next year">›</button>`}
-      <button class="pill ${view.period==="all"?"on":""}" data-rep-period="all">All time</button>
+      <span class="rep-yr">Leaves of</span>
+      <button class="year-arrow" data-rep-period="${+view.period-1}" aria-label="Previous year">‹</button><div class="year-label">${view.period}</div><button class="year-arrow" data-rep-period="${+view.period+1}" aria-label="Next year">›</button>
     </div>${pick}
     ${canPrint ? `<div class="rep-out"><button class="main" id="rep-jpg">Download JPG</button><button id="rep-print">Print / PDF</button></div>` : ""}</div>` + (k==="all" ? reportAll() : k==="station" ? reportStation(view.id) : k==="admins" ? reportAdmins() : reportEmployee(view.id));
 }
@@ -867,7 +869,7 @@ async function openReport(kind, id){
 function reportName(){
   const emp = employees.find(e=>e.id===view.id);
   const who = view.kind==="all" ? "All Stations" : view.kind==="admins" ? "Admins" : view.kind==="station" ? view.id : emp.name+" "+emp.station;
-  return ("Report "+who+" "+(view.period==="all" ? "All time" : view.period)).replace(/[\\/:*?"<>|]/g," ");
+  return ("Report "+who+" "+view.period).replace(/[\\/:*?"<>|]/g," ");
 }
 function printReport(){
   const old = document.title;
